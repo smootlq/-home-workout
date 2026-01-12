@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#111111" />
+  <title>تمارين البيت</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="title">
+      <h1>🏋️ تمارين البيت</h1>
+      <p class="sub">42 سنة • 100 كجم • هدف: زيادة الكتلة العضلية</p>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="today" role="tab" aria-selected="true">تمرين اليوم</button>
+      <button class="tab" data-tab="report" role="tab" aria-selected="false">تقارير شهرية</button>
+      <button class="tab" data-tab="settings" role="tab" aria-selected="false">الإعدادات</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section id="today" class="panel show" role="tabpanel">
+      <div class="card">
+        <div class="row between">
+          <div>
+            <h2 id="todayTitle">تمرين اليوم</h2>
+            <p class="muted" id="todayDate">—</p>
+          </div>
+          <div class="badge" id="dayBadge">Day</div>
+        </div>
+
+        <div id="workoutList" class="list"></div>
+
+        <div class="actions">
+          <button id="markDoneBtn" class="btn primary">✅ علّم أني خلصت التمرين</button>
+          <button id="undoBtn" class="btn ghost">↩︎ تراجع</button>
+        </div>
+
+        <div class="small muted" id="statusLine">—</div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <h3>🔥 الستريك (أيام متتالية)</h3>
+          <div class="big" id="streakNum">0</div>
+          <p class="muted">يحسُب الأيام اللي علّمتها مكتملة بدون انقطاع.</p>
+        </div>
+        <div class="card">
+          <h3>📈 إنجاز آخر 30 يوم</h3>
+          <div class="big"><span id="last30Done">0</span>/<span id="last30Total">0</span></div>
+          <p class="muted">عدد أيام التمرين المنجزة خلال آخر 30 يوم.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="report" class="panel" role="tabpanel">
+      <div class="card">
+        <div class="row between wrapRow">
+          <div>
+            <h2>📊 تقارير شهرية</h2>
+            <p class="muted">اختر الشهر، وبتشوف الالتزام + الأيام المنجزة + تقويم مصغّر.</p>
+          </div>
+          <div class="row">
+            <select id="monthSel" class="input"></select>
+            <select id="yearSel" class="input"></select>
+          </div>
+        </div>
+
+        <div class="grid3">
+          <div class="stat">
+            <div class="label">الأيام المنجزة</div>
+            <div class="value" id="mDone">0</div>
+          </div>
+          <div class="stat">
+            <div class="label">عدد أيام التمرين</div>
+            <div class="value" id="mWorkoutDays">0</div>
+          </div>
+          <div class="stat">
+            <div class="label">نسبة الالتزام</div>
+            <div class="value" id="mRate">0%</div>
+          </div>
+        </div>
+
+        <div id="miniCal" class="miniCal" aria-label="Mini calendar"></div>
+
+        <div class="row between wrapRow" style="margin-top:14px;">
+          <div class="muted small">تقدر تصدر CSV وتفتحه في Excel بأي وقت.</div>
+          <button id="exportCsvBtn" class="btn">⬇️ تصدير CSV</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🗂️ السجل</h3>
+        <div id="history" class="history"></div>
+      </div>
+    </section>
+
+    <section id="settings" class="panel" role="tabpanel">
+      <div class="card">
+        <h2>⚙️ الإعدادات</h2>
+        <div class="form">
+          <label class="field">
+            <span>بداية الأسبوع (علشان تحديد تمرين اليوم)</span>
+            <select id="weekStart" class="input">
+              <option value="6">السبت</option>
+              <option value="0">الأحد</option>
+              <option value="1">الاثنين</option>
+              <option value="2">الثلاثاء</option>
+              <option value="3">الأربعاء</option>
+              <option value="4">الخميس</option>
+              <option value="5">الجمعة</option>
+            </select>
+            <span class="hint muted small">اختر اليوم اللي تعتبره “اليوم 1” في جدولك.</span>
+          </label>
+
+          <label class="field">
+            <span>خطة التمارين (تقدر تعدلها)</span>
+            <textarea id="planEditor" class="textarea" rows="14"></textarea>
+            <span class="hint muted small">اكتبها بالشكل: <b>Day 1:</b> ثم عناصر تحتها. التعديل محفوظ عندك.</span>
+          </label>
+
+          <div class="row between wrapRow">
+            <button id="saveSettingsBtn" class="btn primary">💾 حفظ</button>
+            <button id="resetBtn" class="btn danger">🗑️ تصفير السجل</button>
+          </div>
+
+          <p class="muted small" style="margin-top:10px;">
+            ملاحظة: البيانات تنحفظ على جهازك فقط (بدون حساب/بدون إنترنت).
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+    }
+  </script>
+</body>
+</html>
